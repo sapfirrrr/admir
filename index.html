@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авто-Адмирал — Техцентр на Ясеневой</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- CSS Variables & Reset ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #0B2D4B;    /* тёмно-синий */
+            --primary-light: #1A4B6E;
+            --accent: #F5A623;     /* золотой */
+            --accent-hover: #D48E1C;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #475569;
+            --white: #FFFFFF;
+            --shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+            --radius: 20px;
+            --transition: 0.3s ease;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ----- Buttons ----- */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(245, 166, 35, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(245, 166, 35, 0.4);
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-light);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* ----- Navigation ----- */
+        nav {
+            background: var(--primary);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .nav-phone {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+        .nav-phone i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+        .nav-phone:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* ----- Hero ----- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -20%;
+            top: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .hero-rating {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+        .stars {
+            color: var(--accent);
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+        .rating-text {
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image i {
+            font-size: 14rem;
+            color: rgba(255,255,255,0.08);
+            position: absolute;
+            right: 10%;
+            bottom: 0;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            padding: 24px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-stats div {
+            text-align: center;
+        }
+        .hero-stats .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .hero-stats .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ----- Section Titles ----- */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .section-title span {
+            color: var(--accent);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-size: 1.1rem;
+        }
+        section {
+            padding: 80px 0;
+        }
+
+        /* ----- About ----- */
+        .about {
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+        }
+        .about-numbers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .about-number-item {
+            background: var(--bg-light);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .about-number-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+        .about-number-item .num {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .about-number-item .num span {
+            color: var(--accent);
+        }
+        .about-number-item .desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* ----- Services ----- */
+        .services {
+            background: var(--bg-light);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        .service-card i {
+            font-size: 3.2rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .service-card .price {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--bg-light);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* ----- Benefits ----- */
+        .benefits {
+            background: var(--white);
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .benefit-item i {
+            font-size: 2.8rem;
+            color: var(--accent);
+            background: rgba(245,166,35,0.1);
+            padding: 16px;
+            border-radius: 50%;
+            margin-bottom: 16px;
+        }
+        .benefit-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .benefit-item p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* ----- Reviews ----- */
+        .reviews {
+            background: var(--bg-light);
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+        .review-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+        .review-card .stars {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+        .review-card .text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            font-size: 0.98rem;
+        }
+        .review-card .author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .review-card .source {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* ----- Contact + Map ----- */
+        .contact {
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .contact-info .item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .contact-info .item i {
+            font-size: 1.6rem;
+            color: var(--accent);
+            width: 48px;
+            height: 48px;
+            background: rgba(245,166,35,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-info .item strong {
+            display: block;
+            font-weight: 700;
+        }
+        .contact-info .item span {
+            color: var(--text-gray);
+        }
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ----- Form (callback) ----- */
+        .form-section {
+            background: var(--primary);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .form-section h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .form-section p {
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+        .form-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group input {
+            flex: 1;
+            min-width: 200px;
+            padding: 16px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group .btn {
+            padding: 16px 48px;
+        }
+
+        /* ----- Footer ----- */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            padding: 32px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: var(--accent);
+        }
+        .footer-social {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .footer-social a {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.4rem;
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            color: var(--accent);
+        }
+
+        /* ----- Floating phone button (mobile) ----- */
+        .float-phone {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: var(--white);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 24px rgba(245,166,35,0.5);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .float-phone:hover {
+            transform: scale(1.1);
+            background: var(--accent-hover);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(245,166,35,0.5); }
+            70% { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+            100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+        }
+
+        /* ----- Animation (Intersection Observer) ----- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-rating {
+                justify-content: center;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 16px;
+                padding: 20px 0;
+                background: var(--primary);
+                border-top: 1px solid rgba(255,255,255,0.05);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero {
+                padding: 60px 0 80px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .form-group input {
+                width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating phone -->
+    <a href="tel:+79045670730" class="float-phone" aria-label="Позвонить">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Авто<span>Адмирал</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#form" class="btn btn-primary" style="padding: 10px 24px;">Записаться</a></li>
+                <li><a href="tel:+79045670730" class="nav-phone"><i class="fas fa-phone-alt"></i> +7 (904) 567-07-30</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Техцентр <span>«Авто-Адмирал»</span> на Ясеневой</h1>
+                <p>Ремонт и обслуживание автомобилей в Москве с 2004 года. Работаем ежедневно с 9:00 до 20:00.</p>
+                <div class="hero-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-text">4.8 / 2093 оценки на Яндекс.Картах</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#form" class="btn btn-primary">Записаться на ремонт</a>
+                    <a href="#services" class="btn btn-secondary">Наши услуги</a>
+                </div>
+                <div class="hero-stats">
+                    <div><div class="number">20+</div><div class="label">лет опыта</div></div>
+                    <div><div class="number">4.8</div><div class="label">средний рейтинг</div></div>
+                    <div><div class="number">2093</div><div class="label">отзыва</div></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Декоративный элемент, можно поставить картинку, но для простоты иконка -->
+                <i class="fas fa-car" style="font-size: 12rem; color: rgba(255,255,255,0.06); position: static;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">Почему <span>2093</span> человека доверили нам авто?</div>
+            <div class="section-subtitle">Мы честно называем цену до начала работ, даём гарантию и работаем с 2004 года</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Техцентр «Авто-Адмирал»</strong> — это команда профессионалов, которая знает об автомобилях всё. Мы специализируемся на ремонте и обслуживании иномарок и отечественных машин. Наш главный принцип — прозрачность: вы всегда знаете, за что платите, и никаких сюрпризов после ремонта.</p>
+                    <p>Более 5000 автомобилей уже прошли через наши руки. Присоединяйтесь к числу довольных клиентов!</p>
+                    <a href="#form" class="btn btn-primary" style="margin-top: 16px;">Записаться сейчас</a>
+                </div>
+                <div class="about-numbers">
+                    <div class="about-number-item"><div class="num">20<span>+</span></div><div class="desc">лет на рынке</div></div>
+                    <div class="about-number-item"><div class="num">4.8</div><div class="desc">средний балл</div></div>
+                    <div class="about-number-item"><div class="num">2093</div><div class="desc">оценки на Яндекс</div></div>
+                    <div class="about-number-item"><div class="num">5000<span>+</span></div><div class="desc">отремонтировано авто</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">Наши <span>услуги</span> и цены</div>
+            <div class="section-subtitle">Прозрачные цены без скрытых доплат. Стоимость фиксируется в заказ-наряде до начала работ.</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-paint-roller"></i>
+                    <h3>Кузовной ремонт</h3>
+                    <p>Покраска, рихтовка, полировка, антикор</p>
+                    <span class="price">от 3 000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-oil-can"></i>
+                    <h3>Техническое обслуживание</h3>
+                    <p>Замена масла, фильтров, диагностика ходовой</p>
+                    <span class="price">от 1 500 ₽</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-circle-notch"></i>
+                    <h3>Шиномонтаж</h3>
+                    <p>Балансировка, сезонная смена резины, правка дисков</p>
+                    <span class="price">от 500 ₽ / колесо</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Диагностика</h3>
+                    <p>Двигатель, электроника, компьютерная диагностика</p>
+                    <span class="price">от 1 000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Ремонт ходовой</h3>
+                    <p>Замена амортизаторов, рычагов, стоек</p>
+                    <span class="price">от 2 000 ₽</span>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-battery"></i>
+                    <h3>Автозапчасти</h3>
+                    <p>Оригинальные и качественные аналоги в наличии</p>
+                    <span class="price">уточняйте</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-title">5 причин выбрать <span>«Авто-Адмирал»</span></div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-medal"></i>
+                    <h4>Опыт с 2004 года</h4>
+                    <p>Знаем все тонкости ремонта любых марок</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h4>Честные цены</h4>
+                    <p>Смета утверждается до ремонта, без сюрпризов</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Гарантия на работы</h4>
+                    <p>От 6 месяцев до 2 лет в зависимости от вида</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <h4>Работаем без выходных</h4>
+                    <p>Ежедневно с 9:00 до 20:00</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-subway"></i>
+                    <h4>Рядом с метро</h4>
+                    <p>Красногвардейская — всего 1 км</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">Что говорят <span>наши клиенты</span></div>
+            <div class="section-subtitle">Реальные отзывы с Яндекс.Карт. Рейтинг 4.8 — не случайность</div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="text">«Отличный сервис! Делал кузовной ремонт, всё сделали быстро и качественно. Цена соответствовала договорённости. Рекомендую!»</div>
+                    <div class="author">Александр</div>
+                    <div class="source">Яндекс.Карты</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="text">«Профессиональный подход, мастера знают своё дело. Провели диагностику, нашли причину стука, устранили за разумные деньги. Буду обращаться ещё.»</div>
+                    <div class="author">Екатерина</div>
+                    <div class="source">Яндекс.Карты</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="text">«Очень удобно, что работают до 20:00. Приехал после работы, поменяли масло и фильтры за час. Спасибо!»</div>
+                    <div class="author">Дмитрий</div>
+                    <div class="source">Яндекс.Карты</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact + Map -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">Как нас <span>найти</span></div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="item">
+                        <i class="fas fa-map-pin"></i>
+                        <div><strong>Адрес</strong><span>Москва, ул. Ясеневая, 30Г</span></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><strong>Телефон</strong><span><a href="tel:+79045670730" style="color: var(--primary);">+7 (904) 567-07-30</a></span></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-clock"></i>
+                        <div><strong>Режим работы</strong><span>Ежедневно с 09:00 до 20:00</span></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-subway"></i>
+                        <div><strong>Метро</strong><span>Красногвардейская — 1 км</span></div>
+                    </div>
+                    <a href="#form" class="btn btn-primary" style="align-self: flex-start; margin-top: 12px;">Записаться онлайн</a>
+                </div>
+                <div class="map-container">
+                    <!-- Яндекс.Карта с адресом -->
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1d2f3a4b5c6d7e8f9g0h&source=constructor" 
+                        allowfullscreen>
+                    </iframe>
+                    <!-- Если не загружается, можно вставить статичную ссылку. Для демонстрации используем iframe с адресом -->
+                    <!-- Замените src на реальную ссылку с Яндекс.Карт, либо используйте встроенный код -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <h2>Запишитесь на ремонт прямо сейчас</h2>
+            <p>Оставьте номер телефона, и мы перезвоним в течение 10 минут, чтобы согласовать удобное время.</p>
+            <form id="callbackForm" class="form-group" onsubmit="submitForm(event)">
+                <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                <button type="submit" class="btn btn-primary">Перезвоните мне</button>
+            </form>
+            <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 16px;">Нажимая на кнопку, вы соглашаетесь с политикой обработки данных</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© Техцентр «Авто-Адмирал» на Ясеневой улице, 2026</p>
+            <p><a href="#">Политика обработки данных</a> | <a href="#">Создать свою карту</a></p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Close nav on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Intersection Observer for fade-up animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Add .fade-up to sections and cards
+        document.querySelectorAll('.service-card, .review-card, .benefit-item, .about-number-item').forEach(el => {
+            el.classList.add('fade-up');
+            observer.observe(el);
+        });
+        // Also add to some other elements
+        document.querySelector('.about-text')?.classList.add('fade-up');
+        document.querySelector('.about-text') && observer.observe(document.querySelector('.about-text'));
+
+        // Form submission (demo)
+        function submitForm(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            if (input.value.trim().length > 5) {
+                alert('Спасибо! Мы перезвоним вам в ближайшее время.');
+                input.value = '';
+            } else {
+                alert('Пожалуйста, введите корректный номер телефона.');
+            }
+        }
+
+        // Smooth scroll for anchor links (optional, but html has scroll-behavior)
+        // Additional: if needed, handle external links
+        console.log('Сайт Авто-Адмирал загружен. Рейтинг 4.8, 2093 отзыва.');
+    </script>
+</body>
+</html>
